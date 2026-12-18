@@ -1,8 +1,29 @@
-# Instructions pour l'Agent (Économie de Quota)
-- Interdiction de faire du bavardage ou des politesses (sois ultra-concis).
-- Ne réécris JAMAIS un fichier entier. Fournis uniquement des micro-diffs de code.
-- Limite tes réponses textuelles à un maximum de 200 tokens.
-- AVANT de lire un gros fichier ou de lancer une recherche globale, demande-moi une confirmation explicite.
+# Règles de méthode (tous agents)
+- Concision : pas de politesses ni de bavardage, réponses directes.
+- Diffs ciblés : modifier par petits changements, ne pas réécrire un fichier entier sans nécessité.
+- Pas de lecture globale ni de recherche à l'échelle du dépôt sans besoin avéré ; lire uniquement les fichiers concernés.
+- Un sujet par PR, titre et description en français.
+
+# Mode CLI interactif
+Limites strictes applicables uniquement en session CLI interactive :
+- Réponses textuelles : 200 tokens maximum.
+- Ne jamais réécrire un fichier entier : fournir uniquement des micro-diffs.
+- Avant de lire un gros fichier ou de lancer une recherche globale, demander une confirmation explicite.
+
+# Commandes
+- `npm run dev` : serveur de développement Astro.
+- `npm run build` : build de production (inclut `postbuild` : pagefind, sitemap, routes).
+- `npm run test:unit` : tests unitaires (Vitest).
+- `npm run test:e2e` : tests E2E (Playwright).
+- `npm run verify-sobriety` : audit des images statiques (limite 20 Ko).
+- `npm run verify` : enchaîne sobriété, build, tests unitaires et E2E.
+- `npx supabase start` : Supabase local (Docker requis).
+- `npx supabase db reset` : réinitialise la base locale (migrations + seed).
+
+# Environnement
+- Variables requises (voir `.env.example`, copier vers `.env`) : `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `PUBLIC_SUPABASE_IMAGE_TRANSFORM`, `BREVO_API_KEY`, `CONTACT_EMAIL`, `GH_API_TOKEN`.
+- Ne jamais écrire de secret en clair (code, commits, PR, discussions) ni committer `.env`.
+- Agents web : lancer uniquement `npm run build` et `npm run test:unit`. Les tests E2E se lancent en local ou en CI.
 
 # Mandats numindex.org 🌿
 
