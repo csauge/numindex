@@ -1,5 +1,4 @@
 # Redirections permanentes pour SEO
 /  /fr  301
 
-# Redirection www vers non-www (Cloudflare Pages)
-https://www.numindex.org/* https://numindex.org/:splat 301
+# www -> apex : non supporté par _redirects (URLs absolues ignorées), à gérer via une Redirect Rule Cloudflare
