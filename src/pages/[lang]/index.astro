@@ -83,12 +83,7 @@ const jsonLd = JSON.stringify({
   "@type": "WebSite",
   "name": "numindex.org",
   "url": new URL(lang as string, Astro.site).toString(),
-  "description": t.desc,
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": `${new URL(lang as string, Astro.site).toString()}?q={search_term_string}`,
-    "query-input": "required name=search_term_string"
-  }
+  "description": t.desc
 });
 
 const clientResources = allRessources.map(res => ({

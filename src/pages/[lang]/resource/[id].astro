@@ -17,7 +17,7 @@ const { data: res } = await supabase
   .eq('id', id)
   .single();
 
-if (!res) return Astro.redirect(`/${lang}`);
+if (!res) return new Response('Not found', { status: 404 });
 
 // Sub-category identification
 const mandatoryTags = getCategoryMandatoryTags(res.category);

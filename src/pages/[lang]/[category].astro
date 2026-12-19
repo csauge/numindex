@@ -15,7 +15,7 @@ const categoryKey = CATEGORY_MAPPING[category as string];
 
 // If not a valid category, 404
 if (!categoryKey) {
-  return Astro.redirect(`/${lang}`);
+  return new Response('Not found', { status: 404 });
 }
 
 const currentLang = (lang === 'en' ? 'en' : 'fr') as 'fr' | 'en';
