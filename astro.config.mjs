@@ -11,6 +11,13 @@ export default defineConfig({
   },
   integrations: [sitemap({
     filter: (page) => page !== 'https://numindex.org/',
+    customPages: ['fr', 'en'].flatMap((l) => [
+      `https://numindex.org/${l}`,
+      ...['acteurs', 'evenements', 'contenus', 'outils'].map((s, i) =>
+        `https://numindex.org/${l}/${l === 'fr' ? s : ['actors', 'events', 'contents', 'tools'][i]}`
+      ),
+      `https://numindex.org/${l}/carte`,
+    ]),
     i18n: {
       defaultLocale: 'fr',
       locales: {

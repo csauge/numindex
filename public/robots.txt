@@ -3,6 +3,7 @@ Allow: /
 
 # Sitemaps
 Sitemap: https://numindex.org/sitemap.xml
+Sitemap: https://numindex.org/sitemap-resources.xml
 
 # Disallow propose, admin and auth pages
 Disallow: /fr/propose
@@ -19,3 +20,4 @@ Disallow: /fr/forgot-password
 Disallow: /en/forgot-password
 Disallow: /fr/reset-password
 Disallow: /en/reset-password
+Disallow: /api/
