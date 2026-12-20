@@ -1,5 +1,5 @@
 import { supabase, getImageUrl } from './supabase/client';
-import { ACTION_ICONS } from '../utils/categories';
+import { ACTION_ICONS, getTagLabel } from '../utils/categories';
 import { searchAddresses, uploadCompressedImage, fetchEntities, fetchResourceById, fetchSuggestionById } from './services';
 import { renderResourcePreview } from './preview-utils';
 import { prepareMetadata } from './validation-utils';
@@ -71,7 +71,7 @@ export function initSuggestionForm(form: HTMLFormElement) {
   function updateMandatoryTags() {
     const cat = elements.cat.value;
     const tags = CATEGORIES[cat].mandatoryTags;
-    elements.mandatoryTag.innerHTML = tags.map((tag: string) => `<option value="${tag}">${tag}</option>`).join('');
+    elements.mandatoryTag.innerHTML = tags.map((tag: string) => `<option value="${tag}">${getTagLabel(tag, lang)}</option>`).join('');
     
     if (existingData?.tags) {
       const match = tags.find((t: string) => existingData?.tags.includes(t));
@@ -91,7 +91,7 @@ export function initSuggestionForm(form: HTMLFormElement) {
 
     elements.optionalTagsList!.innerHTML = tags.map((tag: string) => {
       const isChecked = selectedOptionalTags.includes(tag);
-      return `<button type="button" data-tag="${tag}" class="btn btn-xs ${isChecked ? 'btn-primary' : 'btn-outline'}">${tag}</button>`;
+      return `<button type="button" data-tag="${tag}" class="btn btn-xs ${isChecked ? 'btn-primary' : 'btn-outline'}">${getTagLabel(tag, lang)}</button>`;
     }).join('');
 
     elements.optionalTagsList!.querySelectorAll('button').forEach(btn => {

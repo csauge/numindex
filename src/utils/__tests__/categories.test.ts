@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { CATEGORIES, TAG_TRANSLATIONS, CATEGORY_MAPPING, LOCALIZED_CATEGORY_SLUGS } from '../categories';
+import { CATEGORIES, TAG_TRANSLATIONS, CATEGORY_MAPPING, LOCALIZED_CATEGORY_SLUGS, getTagLabel } from '../categories';
 
 describe('Categories mapping and translation', () => {
   it('has valid categories', () => {
@@ -36,3 +36,19 @@ describe('Categories mapping and translation', () => {
   });
 });
 
+
+describe('getTagLabel', () => {
+  it('traduit en anglais et garde le français', () => {
+    expect(getTagLabel('Coopérative', 'en')).toBe('Cooperative');
+    expect(getTagLabel('Coopérative', 'fr')).toBe('Coopérative');
+  });
+
+  it('retourne le tag inconnu tel quel', () => {
+    expect(getTagLabel('Inconnu', 'en')).toBe('Inconnu');
+  });
+
+  it('couvre tous les tags des catégories', () => {
+    const tags = Object.values(CATEGORIES).flatMap(c => [...c.mandatoryTags, ...c.optionalTags]);
+    for (const tag of tags) expect(TAG_TRANSLATIONS).toHaveProperty(tag);
+  });
+});
