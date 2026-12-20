@@ -102,6 +102,18 @@ Commandes (`test:unit`, `test:e2e`, `verify`) : voir `AGENTS.md` § Commandes.
 - Les previews utilisent la base Supabase de **production** : prudence sur les écritures.
 - Limite connue : le login échoue en preview, les Redirect URLs Supabase (Authentication > URL Configuration) n'autorisant que `https://numindex.org/**`. Correctif possible : ajouter `https://*.salvia-80b.pages.dev/**` (wildcard à vérifier dans la doc Supabase) ou l'URL exacte de la preview.
 
+## 🏷 Versionnage et releases
+
+- [SemVer](https://semver.org/lang/fr/) `vMAJEUR.MINEUR.CORRECTIF`. Source de vérité : les tags Git (`package.json` n'est pas utilisé pour la version).
+- À chaque PR fusionnée sur `main`, `.github/workflows/release.yml` crée le tag et la GitHub Release (notes générées, titre `vX.Y.Z - <titre de la PR>`).
+- Niveau de bump choisi par Christophe via un label posé sur la PR avant fusion :
+  - `major` : changement incompatible ;
+  - `minor` : nouvelle fonctionnalité ;
+  - `patch` (défaut si aucun label) : correction ou ajustement ;
+  - `no-release` : aucune version (docs, CI, chore).
+- Aucun commit de bump sur `main` : pas de modification de fichier à la fusion.
+- Rattrapage manuel si le workflow échoue : `gh release create vX.Y.Z --target main --generate-notes`.
+
 ---
 
 *Ce projet est sous licence [GNU GPL v3](LICENSE). 🌱 Pour un numérique plus conscient.*
