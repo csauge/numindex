@@ -24,6 +24,7 @@ Limites strictes applicables uniquement en session CLI interactive :
 - Variables : liste et rôle de chacune dans `.env.example` (copier vers `.env`), seule source.
 - Ne jamais écrire de secret en clair (code, commits, PR, discussions) ni committer `.env`.
 - Agents web : lancer uniquement `npm run build` et `npm run test:unit`. Les tests E2E se lancent en local (Claude Code CLI inclus) ou en CI, jamais depuis un agent web.
+- CI de PR (`.github/workflows/ci.yml`) : jobs `quality` (sobriété, build, unit) et `e2e` (Supabase local dans le runner), requis avant merge.
 
 # Références (voir README.md, sans duplication)
 - Architecture, structure des dossiers : `README.md` § Architecture.
