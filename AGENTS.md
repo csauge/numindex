@@ -17,13 +17,21 @@ Limites strictes applicables uniquement en session CLI interactive :
 - `npm run test:e2e` : tests E2E (Playwright).
 - `npm run verify-sobriety` : audit des images statiques (limite 20 Ko).
 - `npm run verify` : enchaîne sobriété, build, tests unitaires et E2E.
-- `npx supabase start` : Supabase local (Docker requis).
-- `npx supabase db reset` : réinitialise la base locale (migrations + seed).
+- `npm run optimize-images` / `npm run cleanup-images` : migration AVIF et suppression des images orphelines (manuel).
+- Supabase local (`npx supabase start`, `npx supabase db reset`) : procédure dans `README.md` § Développement Local.
 
 # Environnement
-- Variables requises (voir `.env.example`, copier vers `.env`) : `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `PUBLIC_SUPABASE_IMAGE_TRANSFORM`, `BREVO_API_KEY`, `CONTACT_EMAIL`, `GH_API_TOKEN`.
+- Variables : liste et rôle de chacune dans `.env.example` (copier vers `.env`), seule source.
 - Ne jamais écrire de secret en clair (code, commits, PR, discussions) ni committer `.env`.
-- Agents web : lancer uniquement `npm run build` et `npm run test:unit`. Les tests E2E se lancent en local ou en CI.
+- Agents web : lancer uniquement `npm run build` et `npm run test:unit`. Les tests E2E se lancent en local (Claude Code CLI inclus) ou en CI, jamais depuis un agent web.
+
+# Références (voir README.md, sans duplication)
+- Architecture, structure des dossiers : `README.md` § Architecture.
+- Prérequis et lancement des tests E2E : `README.md` § Tests. Règles agents : E2E en local uniquement, via `.env.test` (jamais `.env`), toujours sur Supabase local, jamais sur la base de prod ; ne jamais committer `.env.test`.
+- Previews Cloudflare et limites (base de prod, login) : `README.md` § Previews Cloudflare Pages. Règle agents : une preview écrit en base de prod, ne rien y tester d'écriture sans accord de Christophe ; les variables Preview et les Redirect URLs Supabase sont gérées par Christophe seul.
+
+# Règles Git / PR (agents)
+- Jamais de push sur `main` : branche dédiée + PR. **La fusion est faite par Christophe seul** (Squash and Merge, branche supprimée ensuite) ; aucun agent ne fusionne ni n'active l'auto-merge.
 
 # Mandats numindex.org 🌿
 
