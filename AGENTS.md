@@ -33,6 +33,7 @@ Limites strictes applicables uniquement en session CLI interactive :
 
 # Règles Git / PR (agents)
 - Jamais de push sur `main` : branche dédiée + PR. **La fusion est faite par Christophe seul** (Squash and Merge, branche supprimée ensuite) ; aucun agent ne fusionne ni n'active l'auto-merge.
+- Versions : une release est créée automatiquement à chaque PR fusionnée (`README.md` § Versionnage et releases). L'agent propose le label (`major`/`minor`/`patch`/`no-release`) dans la description de PR ; seul Christophe le pose. Aucun agent ne crée de tag ni de release à la main.
 
 # Mandats numindex.org 🌿
 
@@ -73,6 +74,6 @@ Ce document définit les règles essentielles et les standards d'ingénierie pou
 5.  **Git (Flux de travail PR) :** **INTERDICTION ABSOLUE** de pousser des modifications directement sur la branche `main`. Toute livraison doit suivre le processus suivant (toujours avec l'accord préalable de l'utilisateur) :
     - Créer une nouvelle branche (ex: `feature/nom-de-la-fonctionnalite` ou `fix/correction-bug`).
     - Commiter les changements et pousser la branche sur le dépôt distant.
-    - Créer une Pull Request pointant vers `main` (via l'interface GitHub ou la CLI `gh pr create`).
+    - Créer une Pull Request pointant vers `main` (via l'interface GitHub ou la CLI `gh pr create`), en indiquant le label de version proposé.
     - **Fusionner impérativement via 'Squash and Merge'** (`gh pr merge --squash`) pour maintenir un historique `main` propre et linéaire.
     - *Bonne pratique :* Une fois la Pull Request mergée, la branche de travail doit être supprimée pour garder le dépôt propre.
