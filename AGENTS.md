@@ -17,11 +17,11 @@ Limites strictes applicables uniquement en session CLI interactive :
 - `npm run test:e2e` : tests E2E (Playwright).
 - `npm run verify-sobriety` : audit des images statiques (limite 20 Ko).
 - `npm run verify` : enchaîne sobriété, build, tests unitaires et E2E.
-- `npx supabase start` : Supabase local (Docker requis).
-- `npx supabase db reset` : réinitialise la base locale (migrations + seed).
+- `npm run optimize-images` / `npm run cleanup-images` : migration AVIF et suppression des images orphelines (manuel).
+- Supabase local (`npx supabase start`, `npx supabase db reset`) : procédure dans `README.md` § Développement Local.
 
 # Environnement
-- Variables requises (voir `.env.example`, copier vers `.env`) : `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `PUBLIC_SUPABASE_IMAGE_TRANSFORM`, `BREVO_API_KEY`, `CONTACT_EMAIL`, `GH_API_TOKEN`.
+- Variables : liste et rôle de chacune dans `.env.example` (copier vers `.env`), seule source.
 - Ne jamais écrire de secret en clair (code, commits, PR, discussions) ni committer `.env`.
 - Agents web : lancer uniquement `npm run build` et `npm run test:unit`. Les tests E2E se lancent en local (Claude Code CLI inclus) ou en CI, jamais depuis un agent web.
 

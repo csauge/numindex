@@ -49,9 +49,7 @@ Le projet inclut une maintenance automatisée via **GitHub Actions** (`maintenan
 
 ### Scripts utiles
 
-- `npm run verify-sobriety` : Audit local des images statiques (limite 20 Ko).
-- `npm run optimize-images` : Migration manuelle des images vers AVIF.
-- `npm run cleanup-images` : Suppression manuelle des images orphelines.
+Liste des commandes npm (`verify-sobriety`, `optimize-images`, `cleanup-images`, etc.) : voir `AGENTS.md` § Commandes.
 
 ## 🚀 Installation & Développement
 
@@ -89,8 +87,9 @@ Accédez au dashboard local (Studio) via : [http://127.0.0.1:54323](http://127.0
 
 ## 🧪 Tests
 
-- **Tests unitaires :** `npm run test:unit`
-- **Tests E2E :** `npm run test:e2e` (local uniquement)
+Commandes (`test:unit`, `test:e2e`, `verify`) : voir `AGENTS.md` § Commandes.
+
+- **Tests E2E** (local uniquement) :
   - Prérequis : Docker, `npx supabase start` puis `npx supabase db reset`, `npx playwright install chromium`.
   - `playwright.config.ts` charge `.env.test` (pas `.env`) : `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (valeurs de `npx supabase status`, instance locale) et `TEST_USER_PASSWORD`. Ne pas committer ce fichier.
   - Le serveur de test démarre seul sur le port 4322 ; le projet `setup` (`tests/auth.setup.ts`) crée la session ; 1 worker.
