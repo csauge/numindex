@@ -98,10 +98,10 @@ Accédez au dashboard local (Studio) via : [http://127.0.0.1:54323](http://127.0
 
 ## ☁️ Previews Cloudflare Pages
 
-- Chaque branche/PR est déployée sur `*.numindex.pages.dev`.
+- Chaque branche/PR est déployée sur `*.salvia-80b.pages.dev`.
 - Variables de l'environnement **Preview** : à déclarer dans Cloudflare Pages (Settings > Variables), mêmes noms que `.env.example`. Aucune valeur dans le dépôt.
 - Les previews utilisent la base Supabase de **production** : prudence sur les écritures.
-- Limite connue : le login échoue en preview, les Redirect URLs Supabase (Authentication > URL Configuration) n'autorisant que `https://numindex.org/**`. Correctif possible : ajouter `https://*.numindex.pages.dev/**` (wildcard à vérifier dans la doc Supabase) ou l'URL exacte de la preview.
+- Limite connue : le login échoue en preview, les Redirect URLs Supabase (Authentication > URL Configuration) n'autorisant que `https://numindex.org/**`. Correctif possible : ajouter `https://*.salvia-80b.pages.dev/**` (wildcard à vérifier dans la doc Supabase) ou l'URL exacte de la preview.
 
 ---
 
