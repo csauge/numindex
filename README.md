@@ -32,6 +32,15 @@
 - **Hébergement :** [Cloudflare Pages](https://pages.cloudflare.com/) (configuré en mode Smart Routing).
 - **Domaine :** Géré par [Infomaniak](https://www.infomaniak.com/) (Hébergeur éco-responsable et indépendant).
 
+## 🏗 Architecture
+
+- `astro.config.mjs` : `output: 'server'`, adaptateur `@astrojs/cloudflare`, i18n `fr` / `en`, sitemap.
+- `src/pages/[lang]/` : pages localisées (accueil, `[category]`, `resource/`, admin, profile, propose, login/register, carte, contact, about/guide/terms). `src/pages/api/` : endpoints (contact, invite, users, parse-rss, events.ics, webhooks).
+- `src/content/pages/{fr,en}/` : contenu Markdown statique (about, guide, terms).
+- `src/lib` : logique métier (`services.ts`, `*-utils.ts`, `*-client.ts`, `supabase/`) et tests unitaires Vitest. Autres : `src/components`, `src/layouts`, `src/utils`, `src/styles`.
+- `scripts/` : maintenance et CI (images AVIF, podcasts, stats dépôt, digests, sauvegarde/restauration, sobriété).
+- `tests/` : E2E Playwright. `supabase/` : `config.toml`, `migrations/`, `seed.sql` ; `supabase_schema.sql` : schéma de référence.
+
 ## 🧹 Maintenance & Sobriété
 
 Le projet inclut une maintenance automatisée via **GitHub Actions** (`maintenance.yml`) qui s'exécute chaque dimanche :
@@ -81,7 +90,18 @@ Accédez au dashboard local (Studio) via : [http://127.0.0.1:54323](http://127.0
 ## 🧪 Tests
 
 - **Tests unitaires :** `npm run test:unit`
-- **Tests E2E :** `npm run test:e2e`
+- **Tests E2E :** `npm run test:e2e` (local uniquement)
+  - Prérequis : Docker, `npx supabase start` puis `npx supabase db reset`, `npx playwright install chromium`.
+  - `playwright.config.ts` charge `.env.test` (pas `.env`) : `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (valeurs de `npx supabase status`, instance locale) et `TEST_USER_PASSWORD`. Ne pas committer ce fichier.
+  - Le serveur de test démarre seul sur le port 4322 ; le projet `setup` (`tests/auth.setup.ts`) crée la session ; 1 worker.
+  - Un seul fichier : `npx playwright test tests/<fichier>.spec.ts`.
+
+## ☁️ Previews Cloudflare Pages
+
+- Chaque branche/PR est déployée sur `*.numindex.pages.dev`.
+- Variables de l'environnement **Preview** : à déclarer dans Cloudflare Pages (Settings > Variables), mêmes noms que `.env.example`. Aucune valeur dans le dépôt.
+- Les previews utilisent la base Supabase de **production** : prudence sur les écritures.
+- Limite connue : le login échoue en preview, les Redirect URLs Supabase (Authentication > URL Configuration) n'autorisant que `https://numindex.org/**`. Correctif possible : ajouter `https://*.numindex.pages.dev/**` (wildcard à vérifier dans la doc Supabase) ou l'URL exacte de la preview.
 
 ---
 
