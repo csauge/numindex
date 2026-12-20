@@ -2,7 +2,7 @@
 export const prerender = false;
 
 import Layout from '../../../layouts/Layout.astro';
-import { getCategoryLabel, getCategoryIcon, getCategoryType, ACTION_ICONS, getCategoryMandatoryTags } from '../../../utils/categories';
+import { getCategoryLabel, getCategoryIcon, getCategoryType, ACTION_ICONS, getCategoryMandatoryTags, getTagLabel } from '../../../utils/categories';
 import { supabase, getImageUrl } from '../../../lib/supabase/client';
 import type { Resource } from '../../../lib/supabase/types';
 import { getProfile, getNextEventDate, sortOccurrences } from '../../../lib/services';
@@ -260,7 +260,7 @@ const jsonLd = JSON.stringify(baseJsonLd);
             </span>
             {subCategory && (
               <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[9px] font-black uppercase tracking-tight border border-emerald-200 shadow-sm">
-                {subCategory}
+                {getTagLabel(subCategory, lang as 'fr' | 'en')}
               </span>
             )}
             {res.category !== 'evenement' && res.metadata?.address && (
@@ -341,7 +341,7 @@ const jsonLd = JSON.stringify(baseJsonLd);
             <h2 class="text-xs font-black uppercase tracking-widest text-stone-300">{t.tags}</h2>
             <div class="flex flex-wrap gap-2">
               {otherTags.map((tag: string) => (
-                <span class="px-3 py-1 bg-white border border-stone-200 rounded-full text-xs font-bold text-stone-500 shadow-sm hover:border-primary/30 transition-colors cursor-default">{tag}</span>
+                <span class="px-3 py-1 bg-white border border-stone-200 rounded-full text-xs font-bold text-stone-500 shadow-sm hover:border-primary/30 transition-colors cursor-default">{getTagLabel(tag, lang as 'fr' | 'en')}</span>
               ))}
             </div>
           </div>
