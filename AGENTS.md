@@ -23,7 +23,30 @@ Limites strictes applicables uniquement en session CLI interactive :
 # Environnement
 - Variables requises (voir `.env.example`, copier vers `.env`) : `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `PUBLIC_SUPABASE_IMAGE_TRANSFORM`, `BREVO_API_KEY`, `CONTACT_EMAIL`, `GH_API_TOKEN`.
 - Ne jamais écrire de secret en clair (code, commits, PR, discussions) ni committer `.env`.
-- Agents web : lancer uniquement `npm run build` et `npm run test:unit`. Les tests E2E se lancent en local ou en CI.
+- Agents web : lancer uniquement `npm run build` et `npm run test:unit`. Les tests E2E se lancent en local (Claude Code CLI inclus) ou en CI, jamais depuis un agent web.
+
+# Architecture
+- `astro.config.mjs` : `output: 'server'`, adaptateur `@astrojs/cloudflare`, i18n `fr` / `en`, sitemap.
+- `src/pages/[lang]/` : pages localisées (index, `[category]`, `resource/`, admin, profile, propose, login/register, carte, contact, about/guide/terms). `src/pages/api/` : endpoints (contact, invite, users, parse-rss, events.ics, webhooks).
+- `src/content/pages/{fr,en}/` : contenu Markdown statique (about, guide, terms).
+- `src/lib` : logique métier (`services.ts`, `*-utils.ts`, `*-client.ts`, `supabase/`) et tests unitaires Vitest (`*.test.ts`, `__tests__/`). `src/components`, `src/layouts`, `src/utils`, `src/styles`.
+- `scripts/` : maintenance et CI (images AVIF, podcasts, stats dépôt, digests, sauvegarde/restauration, vérification sobriété).
+- `tests/` : E2E Playwright. `supabase/` : `config.toml`, `migrations/`, `seed.sql` ; `supabase_schema.sql` : schéma de référence.
+
+# Tests E2E (local uniquement)
+- Prérequis : Docker, `npx supabase start` puis `npx supabase db reset`, navigateurs Playwright (`npx playwright install chromium`).
+- `playwright.config.ts` charge **`.env.test`** (et non `.env`) : y définir `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (valeurs affichées par `npx supabase status`, instance locale) et `TEST_USER_PASSWORD`. Ne jamais pointer vers la base de prod. Ne jamais committer `.env.test`.
+- Le serveur de test est lancé automatiquement sur le port 4322 (`webServer`). Le projet `setup` (`tests/auth.setup.ts`) crée l'état d'authentification ; 1 worker.
+- Un test isolé : `npx playwright test tests/<fichier>.spec.ts`.
+
+# Previews Cloudflare Pages
+- Chaque branche/PR est déployée en preview sur `*.numindex.pages.dev`.
+- Les variables d'environnement de l'environnement **Preview** se déclarent dans Cloudflare Pages (Settings > Variables) : mêmes noms que `.env.example` (`PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `PUBLIC_SUPABASE_IMAGE_TRANSFORM`, `BREVO_API_KEY`, `CONTACT_EMAIL`). Les valeurs ne figurent jamais dans le dépôt.
+- Les previews utilisent actuellement la base Supabase de **production** : prudence sur toute écriture (suggestions, favoris, admin).
+- Limite connue : le login ne fonctionne pas en preview, car les Redirect URLs Supabase (Authentication > URL Configuration) n'autorisent que `https://numindex.org/**`. Correctif possible : y ajouter `https://*.numindex.pages.dev/**` (wildcard à vérifier dans la doc Supabase) ou l'URL exacte de la preview. Modification à faire par Christophe dans Supabase.
+
+# Règles Git / PR (agents)
+- Jamais de push sur `main` : branche dédiée + PR. **La fusion est faite par Christophe seul** (Squash and Merge, branche supprimée ensuite) ; aucun agent ne fusionne ni n'active l'auto-merge.
 
 # Mandats numindex.org 🌿
 
